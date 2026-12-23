@@ -1,0 +1,18 @@
+FROM docker.io/racket/racket:9.3-full
+
+RUN apt-get update -qq \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+      libcairo2 libpango-1.0-0 libpangocairo-1.0-0 fontconfig fonts-dejavu-core util-linux git \
+ && rm -rf /var/lib/apt/lists/* && fc-cache -f
+
+# The geometry engine, pinned. Installed for all users: runs use other uids.
+ARG AMATIML_COMMIT=97085c5
+RUN git clone -q https://github.com/digitalamati/AmatiML /opt/AmatiML \
+ && git -C /opt/AmatiML checkout -q "$AMATIML_COMMIT" \
+ && raco pkg install --batch --no-docs --scope installation --copy /opt/AmatiML
+
+COPY runner.rkt /opt/runner/runner.rkt
+RUN raco make /opt/runner/runner.rkt
+
+EXPOSE 8080
+CMD ["racket", "/opt/runner/runner.rkt"]

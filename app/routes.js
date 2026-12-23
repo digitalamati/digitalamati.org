@@ -122,6 +122,13 @@ exports = module.exports = function(app, passport) {
   app.all('/account*', ensureAccount);
   app.get('/account/', require('./views/account/index').init);
 
+  //monitoring: 200 only if the accounts database answers
+  app.get('/health/', function(req, res) {
+    app.db.models.User.findOne({}, '_id').maxTimeMS(5000).lean().exec(function(err, user) {
+      res.status(err || !user ? 503 : 200).send({ ok: !err && !!user });
+    });
+  });
+
   //asked by the edge proxy before each /api/render call
   app.get('/auth/console/', function(req, res) {
     var ok = req.isAuthenticated() && req.user.canPlayRoleOf('account');

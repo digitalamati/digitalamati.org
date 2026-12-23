@@ -1,0 +1,13 @@
+extends ../layouts/default
+
+block head
+  title The Digital Amati Project
+
+block neck
+  link(rel='stylesheet', href=`/views/index.min.css?${cacheBreaker}`)
+
+block body
+  include ./info.html
+
+block feet
+  script(src=`/layouts/home.js?${cacheBreaker}`)

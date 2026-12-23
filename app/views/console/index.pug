@@ -1,0 +1,18 @@
+extends ../../layouts/default
+
+block head
+  title Digital Amati Project Console
+
+block neck
+  link(rel='stylesheet', href=`/views/about/index.min.css?${cacheBreaker}`)
+
+block body
+    include ./console.html
+
+block feet
+  script(src=`/lib/codemirror.min.js?${cacheBreaker}`)
+  script(src=`/lib/codemirror-scheme.min.js?${cacheBreaker}`)
+  script(src=`/lib/codemirror-matchbrackets.min.js?${cacheBreaker}`)
+  script(src=`/lib/bootstrap-notify.min.js?${cacheBreaker}`)
+  script(src=`/lib/FileSaver.min.js?${cacheBreaker}`)
+  script(src=`/layouts/console.js?${cacheBreaker}`)

@@ -1,0 +1,6 @@
+node_modules
+public/vendor
+public/**/*.min.js
+public/**/*.min.css
+!public/lib/**
+*.log

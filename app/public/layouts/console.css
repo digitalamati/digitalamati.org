@@ -1,0 +1,49 @@
+
+body {
+	background-color: #e5e1d8;
+}
+.dap-console-right-section {
+        overflow: scroll;
+        height: 80vh;
+        border-color: black;
+}
+
+.dap-console-main-modal {
+        padding: 0px;
+}
+
+.page .container {
+        width: 100%;
+}
+
+.CodeMirror {
+	background-color: #e5e1d8;
+
+        overflow: scroll;
+        height: 100%;
+        overflow-x:hidden;
+        margin-left: -10px;
+}
+
+.dap-console-left-section{
+        padding-bottom: 0px;
+        overflow: scroll;
+        height: 82vh;
+
+}
+
+.footer {
+        margin-top: 0px;
+}
+
+.dap-sep {
+
+    padding:10px;
+
+}
+
+.dap-bottom {
+text-align:center;
+
+}
+
